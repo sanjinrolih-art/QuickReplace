@@ -449,17 +449,68 @@ export const footerCompany = [
   { label: 'Contact', to: '/contact' },
 ]
 
+// Contact page - "What to include when emailing us" cards.
+// `icon` keys map to lucide-react icons inside EnquiryChecklist.jsx
+export const enquiryChecklist = [
+  {
+    icon: 'user',
+    title: 'Customer information',
+    text: "Your full name, company or agency (if applicable), and whether you're the property manager, owner or tenant.",
+  },
+  {
+    icon: 'wrench',
+    title: 'Issues being faced',
+    text: "Please provide as much detail as possible about the issue, including when it started, where it's located, what may have caused it, whether it's getting worse and any previous repairs or attempts to fix it.",
+  },
+  {
+    icon: 'home',
+    title: 'Property Address & Access',
+    text: "The full property address, including unit number, and any relevant access instructions. If the property is tenanted, please provide the tenant's contact details where appropriate.",
+  },
+  {
+    icon: 'phone',
+    title: 'Contact information',
+    text: 'Your preferred phone number and email address, along with the best person to contact regarding the job or arranging access.',
+  },
+  {
+    icon: 'camera',
+    title: 'Clear Photos',
+    text: 'Please attach clear photos from different angles, including close-ups and wider views of the affected area. For doors, windows, fences and similar repairs, photos from both inside and outside are helpful where accessible and safe.',
+  },
+]
+
+// Contact page - "Our Process" steps
+export const contactProcess = [
+  {
+    title: 'Tell us what needs attention',
+    text: 'Send us the property details, a description of the problem and clear photos where possible. The more information we have, the easier it is to assess the job.',
+  },
+  {
+    title: 'We assess the job',
+    text: 'We review your enquiry, arrange an inspection if needed and provide a quote or explain the next steps before proceeding.',
+  },
+  {
+    title: 'We arrange the work',
+    text: 'Once approved, we organise the appropriate tradespeople, coordinate access with tenants or property contacts and keep you updated on progress.',
+  },
+  {
+    title: 'We follow through',
+    text: 'We follow up with our tradespeople, check that the work has been completed and provide photos and relevant job details to the client.',
+  },
+]
+
+// Contact page - "Why Clients Choose Quick Replace" cards
 export const contactStandards = [
   {
-    title: 'One Contact. Multiple Trades.',
-    text: "When you give us a job, we take ownership of it. We arrange what needs to be done, follow up with the tradespeople and make sure you know what's happening.",
+    title: 'We take responsibility for the job',
+    text: "When you send us a job, we take ownership of it. We organise the tradespeople, coordinate the work and follow up until it's completed. You always have someone to contact if you need an update.",
   },
   {
-    title: 'Honest & Transparent Pricing',
-    text: "We explain the costs clearly, so you know what you're paying for before approving the work.",
+    title: 'Personal service & clear communication',
+    text: "We get to know our clients and how they prefer to work. We answer questions, provide updates and make sure you know what's happening with your property.",
   },
   {
-    title: "We Don't Forget Your Property",
-    text: "We keep records of previous repairs and maintenance issues, so you don't have to explain everything again.",
+    title: 'Records of previous repairs',
+    text: 'We work with a network of more than 160 experienced tradespeople and contractors, allowing us to arrange a wide range of property repairs and maintenance through one point of contact.',
   },
 ]

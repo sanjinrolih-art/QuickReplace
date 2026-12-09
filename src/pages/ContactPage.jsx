@@ -1,12 +1,12 @@
 import PageHero from '../components/PageHero'
-import EnquiryForm from '../components/contact/EnquiryForm'
-import ContactSidebar from '../components/contact/ContactSidebar'
+import ContactIntro from '../components/contact/ContactIntro'
+import EnquiryChecklist from '../components/contact/EnquiryChecklist'
+import ContactProcess from '../components/contact/ContactProcess'
 import QuickReplaceStandard from '../components/contact/QuickReplaceStandard'
 import ServiceLocator from '../components/ServiceLocator'
 import { contact } from '../data/siteData'
 
 export default function ContactPage() {
-
   return (
     <>
       <PageHero
@@ -20,19 +20,10 @@ export default function ContactPage() {
         title="Quick Replace"
       />
 
-      <section aria-label="Enquiry form" className="bg-white py-12 lg:py-11">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-8 px-6 lg:grid-cols-12 lg:gap-12 lg:px-12">
-          <div className="overflow-hidden rounded-2xl border border-brand-line bg-white shadow-card lg:col-span-8">
-            <div aria-hidden="true" className="h-1.5 bg-gradient-to-r from-[#0a4a6e] via-brand-navyLight to-brand-navy" />
-            <EnquiryForm />
-          </div>
-          <div className="space-y-6 lg:col-span-4">
-            <ContactSidebar />
-            <QuickReplaceStandard />
-          </div>
-        </div>
-      </section>
-
+      <ContactIntro />
+      <EnquiryChecklist />
+      <ContactProcess />
+      <QuickReplaceStandard />
       <ServiceLocator />
     </>
   )

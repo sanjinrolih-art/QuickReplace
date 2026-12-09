@@ -1,0 +1,69 @@
+import { Mail, Phone } from 'lucide-react'
+import { contact } from '../../data/siteData'
+import { Container, SectionBadge } from '../ui'
+
+// "Get in touch with our team" - intro text and buttons on the left,
+// navy card with phone and email details on the right.
+export default function ContactIntro() {
+  const rows = [
+    { icon: Phone, label: 'Phone', value: contact.phone, href: contact.phoneHref },
+    { icon: Mail, label: 'Enquiries', value: contact.email, href: contact.emailHref },
+    { icon: Mail, label: 'Accounts & Billing', value: contact.accountsEmail, href: contact.accountsEmailHref },
+  ]
+
+  const buttonClass =
+    'inline-flex items-center gap-2.5 rounded-full bg-brand-navy px-6 py-3 text-base font-medium text-white shadow-card transition-colors hover:bg-brand-navyLight'
+
+  return (
+    <section aria-labelledby="contact-intro-heading" className="bg-white pb-10 pt-12 lg:pb-12 lg:pt-14">
+      <Container className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-7">
+          <SectionBadge>Contact Us</SectionBadge>
+          <h2
+            className="mt-6 text-3xl font-bold tracking-tight text-brand-ink sm:text-[38px]"
+            id="contact-intro-heading"
+          >
+            Get in touch with our team
+          </h2>
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-brand-muted">
+            We&apos;re here to help. Whether you have a question about our services or need immediate assistance,
+            we&apos;re just a call or email away.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a className={buttonClass} href={contact.phoneHref}>
+              <Phone aria-hidden="true" className="h-4 w-4" fill="currentColor" strokeWidth={0} />
+              Call Now
+            </a>
+            <a className={buttonClass} href={contact.emailHref}>
+              <Mail aria-hidden="true" className="h-4 w-4" />
+              Email
+            </a>
+          </div>
+        </div>
+
+        <div className="rounded-2xl bg-brand-navy p-5 text-white shadow-card sm:p-9 lg:col-span-5">
+          <dl className="space-y-7">
+            {rows.map(({ icon: Icon, label, value, href }) => (
+              <div className="flex items-center gap-3 sm:gap-4" key={label}>
+                <span className="flex h-10 w-10 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-brand-skySoft text-brand-sky">
+                  <Icon aria-hidden="true" className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <dt className="text-xs font-medium uppercase tracking-wide text-white/60">{label}</dt>
+                  <dd className="mt-1">
+                    <a
+                      className="text-base font-semibold [overflow-wrap:anywhere] sm:text-lg text-white transition-colors hover:text-brand-sky"
+                      href={href}
+                    >
+                      {value}
+                    </a>
+                  </dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Container>
+    </section>
+  )
+}
