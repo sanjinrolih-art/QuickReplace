@@ -42,26 +42,24 @@ export default function ContactIntro() {
         </div>
 
         <div className="rounded-2xl bg-brand-navy p-5 text-white shadow-card sm:p-9 lg:col-span-5">
-          <dl className="space-y-7">
+          {/* Each row is one link, so the icon, label and value are all clickable */}
+          <ul className="space-y-7">
             {rows.map(({ icon: Icon, label, value, href }) => (
-              <div className="flex items-center gap-3 sm:gap-4" key={label}>
-                <span className="flex h-10 w-10 shrink-0 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-brand-skySoft text-brand-sky">
-                  <Icon aria-hidden="true" className="h-5 w-5" />
-                </span>
-                <div className="min-w-0">
-                  <dt className="text-xs font-medium uppercase tracking-wide text-white/60">{label}</dt>
-                  <dd className="mt-1">
-                    <a
-                      className="text-base font-semibold [overflow-wrap:anywhere] sm:text-lg text-white transition-colors hover:text-brand-sky"
-                      href={href}
-                    >
+              <li key={label}>
+                <a className="group flex items-center gap-3 sm:gap-4" href={href}>
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-skySoft text-brand-sky transition-colors group-hover:bg-brand-sky group-hover:text-white sm:h-12 sm:w-12">
+                    <Icon aria-hidden="true" className="h-5 w-5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs font-medium uppercase tracking-wide text-white/60">{label}</span>
+                    <span className="mt-1 block text-base font-semibold text-white transition-colors [overflow-wrap:anywhere] group-hover:text-brand-sky sm:text-lg">
                       {value}
-                    </a>
-                  </dd>
-                </div>
-              </div>
+                    </span>
+                  </span>
+                </a>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </Container>
     </section>
