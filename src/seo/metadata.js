@@ -44,6 +44,10 @@ const mainPages = [
     title: 'Property Maintenance & Building Repairs Melbourne',
     description: 'Quick Replace provides property maintenance, building repairs and emergency make-safe services across Melbourne for property managers, real estate agencies, strata managers and commercial properties.',
     image: '/images/hero-team.jpg',
+    // Link preview text for the homepage (Facebook, WhatsApp, LinkedIn, Messages).
+    // The Google title and description above stay as they are.
+    socialTitle: 'Quick Replace | Property Maintenance Made Simple',
+    socialDescription: 'Property repairs and maintenance across Melbourne. One contact, multiple trades.',
     imageAlt: 'The Quick Replace team in uniform beside their work vans',
   },
   {
@@ -122,6 +126,17 @@ const servicePages = Object.entries(serviceDetails).map(([slug, service]) => ({
   image: service.hero.image,
   imageAlt: service.hero.imageAlt,
 }))
+
+// Branded 1200 x 630 image used for link previews on every page.
+// Width, height and type are sent too, so WhatsApp, Messages and LinkedIn
+// can show the large preview straight away.
+const SOCIAL_IMAGE = {
+  path: '/images/og-share.jpg',
+  width: '1200',
+  height: '630',
+  type: 'image/jpeg',
+  alt: 'The Quick Replace team beside their work vans - Property Maintenance Made Simple',
+}
 
 const pages = new Map([...mainPages, ...servicePages].map((page) => [page.path, page]))
 
@@ -224,6 +239,9 @@ export function getPageSeo(pathname) {
   const canonical = noindex ? null : `${siteUrl}${page.path}`
   const image = canonical && page.image ? { url: `${siteUrl}${page.image}`, alt: page.imageAlt } : null
   const structuredData = canonical ? buildStructuredData(page, canonical, image) : null
+  const socialTitle = page && page.socialTitle ? page.socialTitle : title
+  const socialDescription = page && page.socialDescription ? page.socialDescription : description
+  const socialImage = canonical ? { ...SOCIAL_IMAGE, url: `${siteUrl}${SOCIAL_IMAGE.path}` } : null
   const tags = [
     { key: 'title', tagName: 'title', attributes: {}, text: title },
     meta('description', description),
@@ -236,21 +254,21 @@ export function getPageSeo(pathname) {
       meta('og:type', 'website', true),
       meta('og:site_name', SITE_NAME, true),
       meta('og:locale', 'en_AU', true),
-      meta('og:title', title, true),
-      meta('og:description', description, true),
+      meta('og:title', socialTitle, true),
+      meta('og:description', socialDescription, true),
       meta('og:url', canonical, true),
-      meta('twitter:card', image ? 'summary_large_image' : 'summary'),
-      meta('twitter:title', title),
-      meta('twitter:description', description),
+      meta('og:image', socialImage.url, true),
+      meta('og:image:secure_url', socialImage.url, true),
+      meta('og:image:type', socialImage.type, true),
+      meta('og:image:width', socialImage.width, true),
+      meta('og:image:height', socialImage.height, true),
+      meta('og:image:alt', socialImage.alt, true),
+      meta('twitter:card', 'summary_large_image'),
+      meta('twitter:title', socialTitle),
+      meta('twitter:description', socialDescription),
+      meta('twitter:image', socialImage.url),
+      meta('twitter:image:alt', socialImage.alt),
     )
-    if (image) {
-      tags.push(
-        meta('og:image', image.url, true),
-        meta('og:image:alt', image.alt, true),
-        meta('twitter:image', image.url),
-        meta('twitter:image:alt', image.alt),
-      )
-    }
     tags.push({ key: 'structured-data', tagName: 'script', attributes: { type: 'application/ld+json' }, text: serializeJson(structuredData) })
   }
 
